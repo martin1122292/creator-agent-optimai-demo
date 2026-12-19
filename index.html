@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Agent Demo - OptimAI Router</title>
+<style>
+body{font-family:Inter,system-ui,sans-serif;background:#07111f;color:#e8f2ff;margin:0}
+main{max-width:980px;margin:auto;padding:48px 20px}
+h1{font-size:42px;line-height:1.1} .accent{color:#54d6ff}
+.card{background:#0d1d33;border:1px solid #1d3a5f;border-radius:18px;padding:22px;margin:18px 0}
+label{display:block;margin:14px 0 6px;color:#a9c6e8}
+input,select,textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #2a4d77;background:#07111f;color:#fff}
+button{margin-top:18px;padding:12px 20px;border:0;border-radius:999px;background:#54d6ff;color:#04101f;font-weight:700;cursor:pointer}
+pre{white-space:pre-wrap;background:#04101f;padding:18px;border-radius:12px;min-height:180px}
+.small{color:#a9c6e8}
+</style>
+</head>
+<body>
+<main>
+<p class="accent">OPTIMAI ROUTER ACCELERATOR DEMO</p>
+<h1>An AI agent that helps Web3 creators research campaigns and ship content.</h1>
+<p class="small">Public-safe prototype. No API keys, private data, or live account access are included. The production version will call open models through OptimAI Router using an OpenAI-compatible API.</p>
+
+<section class="card">
+<h2>Try the workflow</h2>
+<label>Campaign topic</label>
+<input id="topic" value="OptimAI Router Accelerator">
+<label>Creator goal</label>
+<select id="goal">
+<option>Explain the launch to builders</option>
+<option>Recruit new creators</option>
+<option>Show a real product workflow</option>
+</select>
+<label>Verified fact</label>
+<textarea id="fact" rows="3">Router brings open AI models together through one familiar API. The Accelerator supports builders with Router API credits, technical support, and ecosystem visibility.</textarea>
+<button onclick="generate()">Generate campaign brief</button>
+</section>
+
+<section class="card">
+<h2>Agent output</h2>
+<pre id="out">Press Generate to see the structured brief.</pre>
+</section>
+
+<section class="card">
+<h2>How Router fits</h2>
+<p>Research notes go to an open model through OptimAI Router. The agent returns a hook, three content sections, media direction, and a fact-check checklist. A human creator approves every post before publishing.</p>
+</section>
+</main>
+<script>
+function generate(){
+ const topic=document.getElementById('topic').value;
+ const goal=document.getElementById('goal').value;
+ const fact=document.getElementById('fact').value;
+ document.getElementById('out').textContent =
+`HOOK
+${topic}: one API, many open models, less integration work.
+
+GOAL
+${goal}
+
+VERIFIED FACT
+${fact}
+
+CONTENT PLAN
+1. Problem: builders lose time wiring separate model providers.
+2. Product: Router provides one familiar API for open models.
+3. Call to action: apply to the Accelerator and build with support.
+
+MEDIA DIRECTION
+Dark launch runway, routing lines converging into one API gateway, builder dashboard in the foreground.
+
+FACT-CHECK BEFORE PUBLISHING
+- Confirm dates and eligibility on the official page.
+- Keep the official project tag and campaign link.
+- Human approval required before posting.`;
+}
+</script>
+</body>
+</html>
